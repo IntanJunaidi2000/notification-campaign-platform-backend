@@ -14,7 +14,6 @@ public class Tenant {
     @NotBlank(message = "Tenant name is required")
     private String name;
 
-    @NotBlank(message = "API key is required")
     @Column(unique = true)
     private String apiKey;
     

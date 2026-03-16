@@ -16,21 +16,14 @@ public class Campaign {
 	@NotBlank(message = "Campaign name is required")
 	private String name;
 	
-	/**
-	 * Notification channel - EMAIL, SMS or PUSH (push notif)
-	 */
-	@NotNull(message = "Channel is requried")
+	@NotNull(message = "Channel is required")
 	@Enumerated(EnumType.STRING)
 	private Channel channel;
 	
-	@NotBlank(message = "Message template is reuqired")
+	@NotBlank(message = "Message template is required")
 	@Column(columnDefinition = "TEXT")
 	private String messageTemplate;
 	
-	/**
-     * Campaign status tracks the lifecycle:
-     * SCHEDULED → RUNNING → COMPLETED or FAILED
-     */
     @Enumerated(EnumType.STRING)
     private CampaignStatus status = CampaignStatus.SCHEDULED;
     
